@@ -1,12 +1,8 @@
 import "./styles.css";
-import Todo from "./todo.js";
-import Project from "./project.js";
+import { getProjects, addProject, addTodoToProject } from "./app.js";
 
-const defaultProject = new Project("Default");
-const myTodo = new Todo("Study Odin", "Finish Todo List", "2026-12-10", "high");
+const work = addProject("Work");
+addTodoToProject(getProjects()[0].id, "Study Odin", "Todo List", "2026-12-10", "high");
+addTodoToProject(work.id, "Check emails", "Morning inbox", "2026-12-05", "low");
 
-defaultProject.addTodo(myTodo);
-console.log(defaultProject);
-
-defaultProject.removeTodo(myTodo.id);
-console.log(defaultProject.todos);
+console.log(getProjects());
