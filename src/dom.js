@@ -1,5 +1,5 @@
 // src/dom.js
-import { getProjects, getProject, addProject, addTodoToProject } from "./app.js";
+import { getProjects, getProject, addProject, addTodoToProject, deleteTodo } from "./app.js";
 
 let currentProjectId = getProjects()[0].id;
 
@@ -51,7 +51,32 @@ export function renderTodos() {
     project.todos.forEach((todo) => {
         const card = document.createElement("div");
         card.classList.add("todo", todo.priority);
-        card.textContent = `${todo.title} (due ${todo.dueDate})`;
+
+        const summary = document.createElement("p");
+        summary.textContent = `${todo.title} (due ${todo.dueDate})`;
+
+        const details = document.createElement("div");
+        details.classList.add("details");
+        details.hidden = true;
+        details.innerHTML = `
+      <p>Description: ${todo.description}</p>
+      <p>Priority: ${todo.priority}</p>
+      <p>Notes: ${todo.notes}</p>
+    `;
+
+        // click the title to show/hide details
+        summary.addEventListener("click", () => {
+            details.hidden = !details.hidden;
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => {
+            deleteTodo(currentProjectId, todo.id);
+            renderTodos();
+        });
+
+        card.append(summary, details, deleteBtn);
         content.appendChild(card);
     });
 }
