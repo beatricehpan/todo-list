@@ -1,6 +1,8 @@
 // src/dom.js
 import { getProjects, getProject, addProject, addTodoToProject, deleteTodo, updateTodo, toggleTodo } from "./app.js";
 
+import { format } from "date-fns";
+
 let currentProjectId = getProjects()[0].id;
 
 export function renderProjects() {
@@ -53,7 +55,7 @@ export function renderTodos() {
         card.classList.add("todo", todo.priority);
 
         const summary = document.createElement("p");
-        summary.textContent = `${todo.title} (due ${todo.dueDate})`;
+        summary.textContent = `${todo.title} (due ${format(new Date(todo.dueDate), "MMM d, yyyy")})`;
 
         const details = document.createElement("div");
         details.classList.add("details");
