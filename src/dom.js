@@ -1,5 +1,5 @@
 // src/dom.js
-import { getProjects, getProject, addProject } from "./app.js";
+import { getProjects, getProject, addProject, addTodoToProject } from "./app.js";
 
 let currentProjectId = getProjects()[0].id;
 
@@ -43,6 +43,11 @@ export function renderTodos() {
     heading.textContent = project.name;
     content.appendChild(heading);
 
+    const addBtn = document.createElement("button");
+    addBtn.textContent = "+ Add Todo";
+    addBtn.addEventListener("click", () => document.querySelector("#todo-dialog").showModal());
+    content.appendChild(addBtn);
+
     project.todos.forEach((todo) => {
         const card = document.createElement("div");
         card.classList.add("todo", todo.priority);
@@ -50,3 +55,16 @@ export function renderTodos() {
         content.appendChild(card);
     });
 }
+
+document.querySelector("#todo-form").addEventListener("submit", () => {
+    addTodoToProject(
+        currentProjectId,
+        document.querySelector("#title").value,
+        document.querySelector("#description").value,
+        document.querySelector("#dueDate").value,
+        document.querySelector("#priority").value,
+        document.querySelector("#notes").value
+    );
+    document.querySelector("#todo-form").reset();
+    renderTodos();
+});
