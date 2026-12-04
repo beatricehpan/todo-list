@@ -1,5 +1,5 @@
 // src/dom.js
-import { getProjects, getProject, addProject, addTodoToProject, deleteTodo } from "./app.js";
+import { getProjects, getProject, addProject, addTodoToProject, deleteTodo, updateTodo, toggleTodo } from "./app.js";
 
 let currentProjectId = getProjects()[0].id;
 
@@ -75,8 +75,25 @@ export function renderTodos() {
             deleteTodo(currentProjectId, todo.id);
             renderTodos();
         });
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = todo.completed;
+        checkbox.addEventListener("change", () => {
+            toggleTodo(currentProjectId, todo.id);
+            renderTodos();
+        });
+        if (todo.completed) card.classList.add("done");
 
-        card.append(summary, details, deleteBtn);
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => {
+            const title = prompt("New title?", todo.title);
+            if (!title) return;
+            const priority = prompt("Priority? (low, medium, high)", todo.priority);
+            updateTodo(currentProjectId, todo.id, { title, priority });
+            renderTodos();
+        });
+        card.append(checkbox, summary, details, editBtn, deleteBtn);
         content.appendChild(card);
     });
 }
