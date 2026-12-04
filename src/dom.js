@@ -1,41 +1,52 @@
 // src/dom.js
-import { getProjects, getProject } from "./app.js";
+import { getProjects, getProject, addProject } from "./app.js";
 
 let currentProjectId = getProjects()[0].id;
 
 export function renderProjects() {
-  const sidebar = document.querySelector("#sidebar");
-  sidebar.textContent = "";
+    const sidebar = document.querySelector("#sidebar");
+    sidebar.textContent = "";
 
-  const heading = document.createElement("h2");
-  heading.textContent = "Projects";
-  sidebar.appendChild(heading);
+    const heading = document.createElement("h2");
+    heading.textContent = "Projects";
+    sidebar.appendChild(heading);
 
-  getProjects().forEach((project) => {
-    const btn = document.createElement("button");
-    btn.textContent = project.name;
-    btn.classList.add("project-btn");
-    btn.addEventListener("click", () => {
-      currentProjectId = project.id;
-      renderTodos();
+    getProjects().forEach((project) => {
+        const btn = document.createElement("button");
+        btn.textContent = project.name;
+        btn.classList.add("project-btn");
+        btn.addEventListener("click", () => {
+            currentProjectId = project.id;
+            renderTodos();
+        });
+        sidebar.appendChild(btn);
     });
-    sidebar.appendChild(btn);
-  });
+    const newBtn = document.createElement("button");
+    newBtn.textContent = "+ New Project";
+    newBtn.addEventListener("click", () => {
+        const name = prompt("Project name?");
+        if (!name) return; // stops if they cancel or type nothing
+        const project = addProject(name);
+        currentProjectId = project.id;
+        renderProjects();
+        renderTodos();
+    });
+    sidebar.appendChild(newBtn);
 }
 
 export function renderTodos() {
-  const content = document.querySelector("#content");
-  content.textContent = "";
+    const content = document.querySelector("#content");
+    content.textContent = "";
 
-  const project = getProject(currentProjectId);
-  const heading = document.createElement("h2");
-  heading.textContent = project.name;
-  content.appendChild(heading);
+    const project = getProject(currentProjectId);
+    const heading = document.createElement("h2");
+    heading.textContent = project.name;
+    content.appendChild(heading);
 
-  project.todos.forEach((todo) => {
-    const card = document.createElement("div");
-    card.classList.add("todo", todo.priority);
-    card.textContent = `${todo.title} (due ${todo.dueDate})`;
-    content.appendChild(card);
-  });
+    project.todos.forEach((todo) => {
+        const card = document.createElement("div");
+        card.classList.add("todo", todo.priority);
+        card.textContent = `${todo.title} (due ${todo.dueDate})`;
+        content.appendChild(card);
+    });
 }
