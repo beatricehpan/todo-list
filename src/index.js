@@ -1,3 +1,8 @@
 import "./styles.css";
+import Todo from "./todo.js";
 
-console.log("Todo List is running!");
+const myTodo = new Todo("Study Odin", "Finish Todo List", "2026-12-10", "high");
+console.log(myTodo);
+
+myTodo.toggleComplete();
+console.log(myTodo.completed);
